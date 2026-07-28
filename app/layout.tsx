@@ -17,13 +17,18 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Poity — Space for people to connect, and share content",
+  title: "Vezy — Tap. Book. Relax. | On-Demand Home Services App",
   description:
-    "Poity is a digital platform designed to facilitate social interaction, connection, and content sharing among individuals and communities.",
+    "Book top-rated local professionals for house cleaning, electrical work, plumbing, aircon servicing, and handyman tasks in under 60 seconds.",
+  icons: {
+    icon: "/vezy_logo.svg",
+    shortcut: "/vezy_logo.svg",
+    apple: "/vezy_logo.svg",
+  },
   openGraph: {
-    title: "Poity — Connect & Share Content",
+    title: "Vezy — Tap. Book. Relax.",
     description:
-      "A digital platform designed to facilitate social interaction, connection, and content sharing among individuals and communities.",
+      "Find reliable, affordable, and professional home services at your fingertips.",
     type: "website",
   },
 };

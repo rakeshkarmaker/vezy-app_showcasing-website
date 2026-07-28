@@ -1,43 +1,43 @@
-# Mercy — GSAP-Powered App Showcase
+# Vezy — On-Demand Home Services App Showcase
 
-A modern, beautiful landing page that showcases a faith-based mobile app with smooth GSAP scrolling animations. The phone animates dynamically as users scroll, revealing different app screens while the text content changes in sync.
+A modern, high-converting landing page showcasing **Vezy** ("Tap. Book. Relax.") — an on-demand home services mobile application for house cleaning, electrical work, plumbing, aircon servicing, and handyman repairs.
 
 ## 🎨 Features
 
-### GSAP Scroll Animations
-- **Phone Movement**: The mobile device moves along a smooth 3D path with rotation and perspective as users scroll through the showcase section
-- **Screen Transitions**: Each of the 4 app screens (Splash, Devotion, Ask, Community) animates in and out smoothly with scale and opacity changes
-- **Text Synchronization**: Left-side copy updates in sync with phone screen transitions, guided by progress indicators
-- **ScrollTrigger Integration**: Uses GSAP ScrollTrigger for performance-optimized scroll-driven animations with scrubbing
+### Mobile App Screen Walkthrough
+- **Exact App Screen Recreations**: High-fidelity interactive recreations of the 4 core app screens (Onboarding Cleaning, Onboarding Technician, Sign In, Home Marketplace Dashboard).
+- **Dual-Phone Isometric Interactive Showcase**: Features a 3D isometric dual-phone layout showcasing real-time location selection (*Hanoi City, Vietnam*), categories, promo banners, and provider review breakdowns.
+- **Scroll & Framer Motion Animations**: Entry reveals, floating badge pills, interactive hover states, and smooth scroll progress.
 
-### Design System
-- **Color Palette**: Sage green, cream, gold, and ink for a calming, faith-focused aesthetic
-- **Typography**: Combination of serif (Playfair Display), script (Great Vibes), and sans-serif (Inter) fonts
-- **Modern & Clean**: Minimalist design with ample whitespace, rounded corners, and soft shadows
-- **Responsive Layout**: Mobile-first design that adapts beautifully to all screen sizes
+### Branding & Design System
+- **Color Palette**: Vezy Orange (`#F15A24`), Electric Blue (`#0066FF`), Sun Gold (`#FFB800`), and clean Slate/White background cards.
+- **Typography**: Plus Jakarta Sans and DM Sans for clean readability.
+- **Responsive Layout**: Mobile-first design that adapts seamlessly across all viewports.
 
 ### Page Sections
-1. **Navigation**: Fixed header with smooth backdrop blur and section links
-2. **Hero**: Eye-catching headline with mobile phone mockup and CTA buttons
-3. **Showcase**: Main scroll-driven section with animated phone and synced text panels
-4. **Features**: Three feature cards highlighting key app benefits
-5. **CTA**: Full-width conversion section with App Store and Google Play buttons
-6. **Footer**: Branding and copyright
+1. **Header**: Fixed header with backdrop blur, Vezy logo, section navigation, and *"Get App"* CTA.
+2. **Hero Section**: Key value proposition *"Your Home, Handled. Tap. Book. Relax."* with interactive floating pills and app mockup.
+3. **The Vezy Promise**: Vetted Professionals, Upfront Pricing, Real-time GPS Tracking, and 100% Satisfaction Guarantee.
+4. **Why Vezy**: Platform statistics, trust metrics, and brand features.
+5. **Video Walkthrough**: Interactive video section demonstrating the 60-second booking process.
+6. **App Features & Bento Grid**: Instant One-Tap Booking, Upfront Rates, Live Tracking, Deep Cleaning, Electrical, Plumbing, Aircon, Upholstery, and Handyman categories.
+7. **Verified Customer Reviews**: Ratings and testimonials from 50,000+ happy homeowners.
+8. **App Store / Google Play Download & Footer**: High-conversion store buttons and legal links.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 - Node.js 18+
-- pnpm (or npm/yarn)
+- npm
 
 ### Installation
 
 ```bash
 # Install dependencies
-pnpm install
+npm install
 
 # Start development server
-pnpm dev
+npm run dev
 
 # Open browser
 # Visit http://localhost:3000
@@ -46,137 +46,23 @@ pnpm dev
 ### Build for Production
 
 ```bash
-pnpm build
-pnpm start
-```
-
-## 📁 Project Structure
-
-```
-.
-├── app/
-│   ├── layout.tsx          # Root layout with fonts and metadata
-│   ├── page.tsx            # Main landing page with GSAP animations
-│   └── globals.css         # Theme variables and utilities
-├── components/
-│   ├── phone-frame.tsx     # iPhone frame component
-│   └── phone-screens.tsx   # Four app screen components
-└── public/                 # Static assets
-```
-
-## 🎬 Animation Details
-
-### Phone Path Animation
-The phone follows a predefined 3D path with these waypoints:
-- Position 0: `xPercent: 0, yPercent: 0, rotateZ: -2, rotateY: 6`
-- Position 1: `xPercent: -70, yPercent: -4, rotateZ: 3, rotateY: -6`
-- Position 2: `xPercent: 40, yPercent: 2, rotateZ: -4, rotateY: 8`
-- Position 3: `xPercent: -20, yPercent: -2, rotateZ: 2, rotateY: -4`
-
-### Screen Transitions
-- **Outgoing**: Fade out, drift upward, slight scale down
-- **Incoming**: Fade in from below, scale up to full size
-- **Duration**: 0.5s for smooth, elegant transitions
-- **Easing**: `power2.out` for incoming, `power2.in` for outgoing
-
-### Text Panel Updates
-- Position indicators show progress through the four sections
-- Eyebrow labels identify each section (Welcome, Daily Devotion, Ask Mercy, Community)
-- Body copy updates with descriptions and benefits
-- All changes synchronized with phone animation using timeline callbacks
-
-## 🎨 Customization
-
-### Colors
-Edit color variables in `app/globals.css`:
-```css
-:root {
-  --sage: oklch(0.68 0.06 155);
-  --cream: oklch(0.965 0.012 85);
-  --gold: oklch(0.75 0.12 60);
-  --ink: oklch(0.22 0.02 80);
-}
-```
-
-### Fonts
-Fonts are loaded from Google Fonts in `app/layout.tsx`:
-- `Great Vibes` — Script font for branding
-- `Playfair Display` — Serif for headings
-- `Inter` — Sans-serif for body text
-
-### Animation Timing
-Adjust scroll animation speed in `app/page.tsx`:
-```javascript
-scrollTrigger: {
-  scrub: 0.8,  // Change to higher for slower/smoother animation
-  end: () => `+=${(screens.length - 1) * 110}%`,  // Adjust scroll distance
-}
+npm run build
+npm start
 ```
 
 ## 📱 App Screens
 
-### 1. Splash Screen
-- App name and tagline
-- Featured verse with decorative divider
-- "Start Today" call-to-action button
+1. **Onboarding Cleaner**: *"Effortless Home Maintenance at Your Fingertips!"*
+2. **Onboarding Technician**: *"Top-Quality Home Services at the Best Price!"*
+3. **Sign In**: Vezy Auth screen with Email/Phone, Password, Remember Me, and Google Sign-in.
+4. **Home Marketplace**: Location selector, promo banner (25% OFF), 6 category icons, and 4-tab bottom navigation.
 
-### 2. Devotion Screen
-- Morning greeting with time-of-day icon
-- Bible verse card with gradient background
-- Daily reflection and prayer
-- Bottom navigation with tab indicators
+## 🔧 Tech Stack
 
-### 3. Ask Screen
-- Chat-style interface
-- User message example ("I feel anxious")
-- Verse response with guidance
-- Message input field
-
-### 4. Community Screen
-- Prayer request showcase
-- User avatars and prayer count
-- "Pray" and "Prayed" toggle buttons
-- Community navigation
-
-## 🔧 Technologies
-
-- **Framework**: Next.js 16 (App Router)
-- **Animations**: GSAP 3.15+ with ScrollTrigger plugin
-- **Styling**: Tailwind CSS v4 with custom theme
-- **Components**: Custom React components
+- **Framework**: Next.js 16 (App Router) with React 19
+- **Styling**: Tailwind CSS v4 & custom theme utilities
+- **Animations**: Framer Motion & GSAP
 - **Icons**: Lucide React
-- **Fonts**: Google Fonts (Playfair Display, Great Vibes, Inter)
-
-## 📈 Performance
-
-- Optimized GSAP animations with GPU acceleration
-- Lazy-loaded fonts
-- Responsive images with proper sizing
-- ScrollTrigger reduces unnecessary repaints
-- Production build minification
-
-## 🌐 Browser Support
-
-- Chrome/Edge 90+
-- Firefox 88+
-- Safari 14+
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## 📝 License
-
-Created for demonstration purposes.
-
-## 🎯 Next Steps
-
-To extend this project:
-
-1. **Add More Screens**: Create additional `Screen*` components for more app features
-2. **Interactive Elements**: Add click handlers to buttons and links
-3. **API Integration**: Connect to backend for testimonials, prayer requests, or devotional content
-4. **Analytics**: Add event tracking for CTA clicks and scroll depth
-5. **Localization**: Support multiple languages with i18n
-6. **Dark Mode**: Implement theme switching for dark mode support
 
 ---
-
-Built with ❤️
+© 2026 Vezy Inc. All rights reserved.

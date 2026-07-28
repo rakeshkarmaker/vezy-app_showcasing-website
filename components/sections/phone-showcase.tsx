@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShieldCheck, Clock, Star } from "lucide-react";
 import { ScrollReveal } from "@/components/scroll-reveal";
 
-// Partner / logo placeholder names for marquee
+// Brand logos / media feature marquee
 const brands = [
-  "TechCrunch", "Forbes", "Product Hunt", "Wired", "Fast Company",
-  "The Verge", "TechCrunch", "Forbes", "Product Hunt", "Wired",
-  "Fast Company", "The Verge",
+  "TechCrunch", "Forbes", "Business Insider", "Wired", "Product Hunt",
+  "Bloomberg", "TechCrunch", "Forbes", "Business Insider", "Wired",
+  "Product Hunt", "Bloomberg"
 ];
 
 export function PhoneShowcase() {
@@ -17,8 +17,7 @@ export function PhoneShowcase() {
   return (
     <section
       id="platform"
-      className="section-pad px-6 overflow-hidden"
-      style={{ backgroundColor: "#F5F5F5" }}
+      className="section-pad px-6 overflow-hidden bg-[#F8FAFC]"
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -26,96 +25,114 @@ export function PhoneShowcase() {
           {/* ── Left: Content ── */}
           <div className="space-y-8">
             <ScrollReveal y={24} delay={0}>
-              <span className="text-eyebrow text-gray-text">✦ Our platform</span>
-              <h2 className="heading-section text-3xl sm:text-4xl lg:text-5xl text-ink mt-3">
-                Digital platform designed to facilitate social interaction, connection, and content sharing among individuals &amp; communities.
+              <span className="text-eyebrow text-[#F15A24] font-bold">✦ The Vezy Experience</span>
+              <h2 className="heading-section text-3xl sm:text-4xl lg:text-5xl text-slate-900 mt-3">
+                Effortless Home Maintenance at Your Fingertips!
               </h2>
             </ScrollReveal>
 
             <ScrollReveal y={16} delay={0.1}>
-              <p className="text-gray-text leading-relaxed max-w-md">
-                We believe that meaningful connections change lives. Poity brings people
-                together through shared experiences, stories, and moments that matter.
+              <p className="text-slate-600 leading-relaxed max-w-md text-base">
+                Find top-rated professionals for servicing, cleaning, electrical work, plumbing, aircon repairs and handyman jobs — all in one app. Tap. Book. Relax.
               </p>
             </ScrollReveal>
 
             <ScrollReveal y={16} delay={0.15}>
-              <div className="flex flex-wrap gap-3">
+              <div className="space-y-3 pt-1">
+                {[
+                  "100% Vetted & Background-Checked Technicians",
+                  "Upfront Transparent Pricing with No Hidden Fees",
+                  "Real-Time Technician GPS Location Tracking",
+                  "Vezy 100% Satisfaction Guarantee"
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
+                    <CheckCircle2 className="size-4.5 text-[#F15A24] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal y={16} delay={0.2}>
+              <div className="flex flex-wrap gap-3 pt-2">
                 <motion.a
                   href="#download"
-                  data-cursor="DOWNLOAD"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                  className="pill-lime px-6 py-3 text-sm shadow-sm btn-magnetic shimmer-btn"
+                  className="pill-orange px-6 py-3.5 text-sm shadow-md btn-magnetic shimmer-btn flex items-center gap-2"
                 >
-                  Get the App
+                  Download Vezy App
                   <ArrowRight className="w-4 h-4" />
                 </motion.a>
                 <motion.a
                   href="#features"
-                  data-cursor="MORE"
-                  whileHover={{ scale: 1.05, backgroundColor: "rgba(10,10,10,0.06)" }}
+                  whileHover={{ scale: 1.05, backgroundColor: "rgba(15,23,42,0.06)" }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-gray-border text-sm font-semibold text-ink btn-magnetic"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-slate-200 text-sm font-semibold text-slate-800 btn-magnetic"
                 >
-                  Learn more
+                  Browse Services
                 </motion.a>
               </div>
             </ScrollReveal>
           </div>
 
-          {/* ── Right: Stats + Decorative ── */}
+          {/* ── Right: Stats Cards ── */}
           <ScrollReveal y={30} delay={0.1}>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "50K+", label: "Active users", bg: "#CCFF00", textColor: "#0A0A0A", cursor: "USERS" },
-                { value: "98%", label: "Satisfaction rate", bg: "#0A0A0A", textColor: "#CCFF00", cursor: "RATINGS" },
-                { value: "4.9★", label: "App store rating", bg: "#FF6B4A", textColor: "#FFFFFF", cursor: "STORE" },
-                { value: "120+", label: "Countries reached", bg: "#7C5FC8", textColor: "#FFFFFF", cursor: "GLOBAL" },
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  data-cursor={stat.cursor}
-                  initial={{ opacity: 0, scale: 0.88 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: i * 0.08, duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] as const }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  className="rounded-2xl p-6 flex flex-col justify-between min-h-[130px] card-glow"
-                  style={{ backgroundColor: stat.bg }}
-                >
-                  <span
-                    className="text-3xl font-display font-800 leading-none"
-                    style={{ color: stat.textColor }}
+                { value: "50K+", label: "Services Completed", bg: "#F15A24", textColor: "#FFFFFF", icon: ShieldCheck },
+                { value: "99.4%", label: "On-Time Arrival", bg: "#0F172A", textColor: "#FFFFFF", icon: Clock },
+                { value: "4.9★", label: "Customer Rating", bg: "#0066FF", textColor: "#FFFFFF", icon: Star },
+                { value: "25% OFF", label: "First Booking Promo", bg: "#FFB800", textColor: "#0F172A", icon: CheckCircle2 },
+              ].map((stat, i) => {
+                const IconComponent = stat.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, scale: 0.88 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ delay: i * 0.08, duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] as const }}
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    className="rounded-2xl p-6 flex flex-col justify-between min-h-[140px] shadow-lg transition-transform"
+                    style={{ backgroundColor: stat.bg }}
                   >
-                    {stat.value}
-                  </span>
-                  <span
-                    className="text-sm font-medium opacity-80 mt-2"
-                    style={{ color: stat.textColor }}
-                  >
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="text-3xl font-display font-extrabold leading-none"
+                        style={{ color: stat.textColor }}
+                      >
+                        {stat.value}
+                      </span>
+                      <IconComponent className="size-5 opacity-80" style={{ color: stat.textColor }} />
+                    </div>
+                    <span
+                      className="text-xs font-bold opacity-90 mt-4 leading-tight"
+                      style={{ color: stat.textColor }}
+                    >
+                      {stat.label}
+                    </span>
+                  </motion.div>
+                );
+              })}
             </div>
           </ScrollReveal>
         </div>
       </div>
 
-      {/* ── Logo / Brand Marquee ── */}
-      <div className="mt-20 border-t border-gray-border/50 pt-12">
-        <p className="text-center text-xs text-gray-text-2 mb-8 tracking-widest uppercase">
-          As featured in
+      {/* ── Logo Marquee ── */}
+      <div className="mt-16 border-t border-slate-200 pt-10">
+        <p className="text-center text-[11px] text-slate-400 font-bold tracking-widest uppercase mb-6">
+          Trusted & Featured In Top Publications
         </p>
         <div className="overflow-hidden mask-fade-sides">
           <div className={shouldReduceMotion ? "flex gap-12 justify-center flex-wrap" : "marquee-track gap-16"}>
             {brands.map((brand, i) => (
               <span
                 key={i}
-                className="text-sm font-bold text-gray-text/50 whitespace-nowrap tracking-wide uppercase hover:text-ink transition-colors duration-200 cursor-default"
+                className="text-xs font-extrabold text-slate-400/60 whitespace-nowrap tracking-wide uppercase hover:text-[#F15A24] transition-colors duration-200 cursor-default"
               >
                 {brand}
               </span>

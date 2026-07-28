@@ -2,13 +2,15 @@
 
 import { useRef, useState } from "react";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { Search, ChevronDown, Menu, X } from "lucide-react";
+import { Search, Menu, X, ArrowRight } from "lucide-react";
+import { VezyLogo } from "@/components/phone-screens";
 
 const navLinks = [
-  { href: "#emotions", label: "Features" },
-  { href: "#platform", label: "Platform" },
-  { href: "#testimonials", label: "Community" },
-  { href: "#download", label: "Download" },
+  { href: "#services", label: "Services" },
+  { href: "#platform", label: "Why Vezy" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#testimonials", label: "Reviews" },
+  { href: "#download", label: "Download App" },
 ];
 
 export function Header() {
@@ -35,31 +37,19 @@ export function Header() {
         <motion.div
           animate={{
             backgroundColor: scrolled
-              ? "rgba(255, 255, 255, 0.92)"
-              : "rgba(255, 255, 255, 0.75)",
+              ? "rgba(255, 255, 255, 0.95)"
+              : "rgba(255, 255, 255, 0.85)",
             backdropFilter: scrolled ? "blur(28px)" : "blur(16px)",
             boxShadow: scrolled
-              ? "0 8px 40px rgba(10,10,10,0.10), 0 1px 4px rgba(10,10,10,0.06)"
-              : "0 4px 20px rgba(10,10,10,0.06)",
+              ? "0 12px 40px rgba(15,23,42,0.12), 0 2px 6px rgba(15,23,42,0.06)"
+              : "0 4px 24px rgba(15,23,42,0.06)",
           }}
           transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="w-full max-w-6xl rounded-full px-5 sm:px-7 h-14 sm:h-[60px] flex items-center justify-between border border-gray-border/60"
+          className="w-full max-w-6xl rounded-full px-5 sm:px-7 h-14 sm:h-[60px] flex items-center justify-between border border-slate-200/80"
         >
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group" aria-label="Poity home" data-cursor="POITY">
-            {/* Dot-grid logomark */}
-            <div className="grid grid-cols-3 gap-[3px] p-1">
-              {Array.from({ length: 9 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="w-[5px] h-[5px] rounded-full bg-ink transition-all duration-300 group-hover:bg-lime"
-                  style={{ transitionDelay: `${i * 20}ms` }}
-                />
-              ))}
-            </div>
-            <span className="font-display font-800 text-[1.3rem] text-ink tracking-tight">
-              Poity
-            </span>
+          <a href="/" className="flex items-center gap-2 group" aria-label="Vezy home">
+            <VezyLogo size="sm" />
           </a>
 
           {/* Desktop Nav */}
@@ -68,8 +58,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
-                data-cursor="GO"
-                className="relative px-4 py-2 text-sm font-medium text-ink/60 hover:text-ink transition-colors duration-200 rounded-full hover:bg-gray-mid group"
+                className="relative px-4 py-2 text-xs font-bold text-slate-600 hover:text-[#F15A24] transition-colors duration-200 rounded-full hover:bg-slate-100/80"
               >
                 {link.label}
               </a>
@@ -78,29 +67,22 @@ export function Header() {
 
           {/* Desktop Right actions */}
           <div className="hidden md:flex items-center gap-2">
-            <button
-              aria-label="Search"
-              data-cursor="SEARCH"
-              className="flex items-center justify-center size-9 rounded-full hover:bg-gray-mid transition-colors text-ink/60 hover:text-ink"
-            >
-              <Search className="w-4 h-4" />
-            </button>
             <motion.a
               href="#download"
-              data-cursor="JOIN"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}
-              className="pill-lime px-5 py-2 text-sm shadow-sm btn-magnetic shimmer-btn"
+              className="pill-orange px-5 py-2 text-xs font-bold shadow-sm btn-magnetic shimmer-btn flex items-center gap-1.5"
             >
-              Get Started
+              <span>Get App</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </motion.a>
           </div>
 
           {/* Mobile Toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden flex items-center justify-center size-9 rounded-full bg-gray-mid text-ink"
+            className="md:hidden flex items-center justify-center size-9 rounded-full bg-slate-100 text-slate-800"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
@@ -126,13 +108,13 @@ export function Header() {
         className="fixed top-20 left-4 right-4 z-40 origin-top"
         style={{ pointerEvents: mobileOpen ? "auto" : "none" }}
       >
-        <div className="glass-panel rounded-2xl p-3 space-y-1">
+        <div className="glass-panel rounded-2xl p-4 space-y-1 bg-white/95 border border-slate-200">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-4 py-3 rounded-xl text-sm font-medium text-ink/70 hover:text-ink hover:bg-gray-mid transition-all"
+              className="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:text-[#F15A24] hover:bg-slate-100 transition-all"
             >
               {link.label}
             </a>
@@ -140,9 +122,9 @@ export function Header() {
           <a
             href="#download"
             onClick={() => setMobileOpen(false)}
-            className="block w-full text-center mt-1 gradient-lime text-ink px-4 py-3 rounded-xl text-sm font-semibold"
+            className="block w-full text-center mt-2 bg-[#F15A24] text-white px-4 py-3 rounded-xl text-sm font-bold shadow-md"
           >
-            Get Started
+            Get App Now
           </a>
         </div>
       </motion.div>
