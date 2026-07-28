@@ -28,7 +28,7 @@ export function Footer() {
       {/* Content */}
       <div className="flex flex-col items-center px-6 sm:px-10 pt-16 md:pt-20 pb-8 relative z-10">
         {/* Vezy Logo */}
-        <div className="mb-5">
+        <div data-cursor="VEZY HOME" className="mb-5 cursor-pointer">
           <VezyLogo size="lg" />
         </div>
 
@@ -52,6 +52,8 @@ export function Footer() {
             <span key={link.label} className="flex items-center gap-6">
               <a
                 href={link.href}
+                data-cursor="NAVIGATE"
+                data-cursor-color="orange"
                 className="text-xs font-bold text-slate-600 hover:text-[#F15A24] transition-colors duration-200"
               >
                 {link.label}

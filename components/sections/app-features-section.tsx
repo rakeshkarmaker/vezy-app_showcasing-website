@@ -152,16 +152,20 @@ export function AppFeaturesSection() {
         <div className="grid md:grid-cols-3 gap-6">
           {features.map((feature, i) => {
             const Icon = feature.icon;
+            const cursorLabel = i === 0 ? "INSTANT BOOK" : i === 1 ? "UPFRONT RATES" : "GPS TRACKING";
+            const cursorColor = i === 0 ? "orange" : i === 1 ? "blue" : "emerald";
             return (
               <motion.div
                 key={feature.id}
                 custom={i}
+                data-cursor={cursorLabel}
+                data-cursor-color={cursorColor}
                 variants={cardVariants}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
                 whileHover={{ y: shouldReduceMotion ? 0 : -6, transition: { type: "spring", stiffness: 400, damping: 22 } }}
-                className="rounded-2xl p-5 flex flex-col gap-4 shadow-xl border border-white/20"
+                className="rounded-2xl p-5 flex flex-col gap-4 shadow-xl border border-white/20 cursor-pointer"
                 style={{ backgroundColor: feature.bgCard }}
               >
                 {/* Visual preview */}

@@ -80,6 +80,11 @@
   body.custom-cursor-active * {
     cursor: none !important;
   }
+  body.custom-cursor-active input,
+  body.custom-cursor-active textarea,
+  body.custom-cursor-active select {
+    cursor: text !important;
+  }
   @media (pointer: coarse) {
     body.custom-cursor-active,
     body.custom-cursor-active * {

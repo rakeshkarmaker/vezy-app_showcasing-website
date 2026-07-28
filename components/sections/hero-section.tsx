@@ -107,6 +107,7 @@ export function HeroSection() {
             >
               <motion.a
                 href="#download"
+                data-cursor="BOOK NOW"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -117,6 +118,7 @@ export function HeroSection() {
               </motion.a>
               <motion.a
                 href="#platform"
+                data-cursor="EXPLORE"
                 whileHover={{ scale: 1.04, backgroundColor: "rgba(15,23,42,0.04)" }}
                 whileTap={{ scale: 0.96 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -131,15 +133,15 @@ export function HeroSection() {
               variants={itemVariants}
               className="pt-2 flex flex-wrap items-center gap-6 text-xs text-slate-600 font-semibold"
             >
-              <div className="flex items-center gap-1.5">
+              <div data-cursor="VERIFIED" className="flex items-center gap-1.5 cursor-pointer">
                 <ShieldCheck className="size-4 text-[#0066FF]" />
                 <span>Vetted Pros</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div data-cursor="UPFRONT" className="flex items-center gap-1.5 cursor-pointer">
                 <CheckCircle className="size-4 text-[#F15A24]" />
                 <span>Upfront Pricing</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div data-cursor="TOP RATED" className="flex items-center gap-1.5 cursor-pointer">
                 <Star className="size-4 text-amber-500 fill-amber-500" />
                 <span>4.9/5 Rating (120k+ Reviews)</span>
               </div>
@@ -159,6 +161,7 @@ export function HeroSection() {
               {floatingPills.map((pill, idx) => (
                 <motion.div
                   key={idx}
+                  data-cursor="SPECIAL OFFER"
                   initial={{ opacity: 0, scale: 0.6 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{
@@ -173,7 +176,7 @@ export function HeroSection() {
                     top: pill.y,
                     zIndex: 30,
                   }}
-                  className="hidden sm:block shadow-xl rounded-full px-3.5 py-2 border border-white text-xs font-bold tracking-tight whitespace-nowrap"
+                  className="hidden sm:block shadow-xl rounded-full px-3.5 py-2 border border-white text-xs font-bold tracking-tight whitespace-nowrap cursor-pointer"
                   style={{
                     backgroundColor: pill.bg,
                     color: pill.color,
@@ -185,7 +188,8 @@ export function HeroSection() {
 
               {/* Phone Frame Wrapper */}
               <div
-                className="relative phone-shadow rounded-[3rem] overflow-hidden transition-transform duration-300 hover:scale-[1.02]"
+                data-cursor="PREVIEW APP"
+                className="relative phone-shadow rounded-[3rem] overflow-hidden transition-transform duration-300 hover:scale-[1.02] cursor-pointer"
                 style={{
                   width: 275,
                   height: 550,

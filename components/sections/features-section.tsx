@@ -49,9 +49,11 @@ export function FeaturesSection() {
                 return (
                   <motion.div
                     key={cat.label}
+                    data-cursor={cat.label.toUpperCase()}
+                    data-cursor-color={cat.color === "#F15A24" ? "orange" : cat.color === "#FFB800" ? "gold" : cat.color === "#0066FF" ? "blue" : cat.color === "#10B981" ? "emerald" : "orange"}
                     whileHover={{ y: -4, scale: 1.02 }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between min-h-[120px] shadow-lg backdrop-blur-sm"
+                    className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between min-h-[120px] shadow-lg backdrop-blur-sm cursor-pointer"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <div
@@ -98,7 +100,7 @@ export function FeaturesSection() {
                   "Instant technician replacement guarantee",
                   "Support 7 days a week from 7 AM to 10 PM"
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-3">
+                  <div key={idx} data-cursor="BENEFIT" className="flex items-center gap-3 cursor-pointer">
                     <div className="size-5 rounded-full bg-[#F15A24]/20 text-[#F15A24] flex items-center justify-center">
                       <CheckCircle2 className="size-3.5" />
                     </div>
@@ -111,6 +113,8 @@ export function FeaturesSection() {
             <ScrollReveal y={16} delay={0.2}>
               <motion.a
                 href="#download"
+                data-cursor="BOOK PRO"
+                data-cursor-color="orange"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}

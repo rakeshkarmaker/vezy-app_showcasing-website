@@ -50,6 +50,7 @@ export function DownloadSection() {
             {/* App Store */}
             <motion.a
               href="#"
+              data-cursor="APP STORE"
               whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -66,6 +67,7 @@ export function DownloadSection() {
             {/* Google Play */}
             <motion.a
               href="#"
+              data-cursor="PLAY STORE"
               whileHover={{ scale: 1.06, y: -2 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
+import { CustomCursor } from "@/components/custom-cursor";
 import "./globals.css";
 
 const jakartaSans = Plus_Jakarta_Sans({
@@ -41,9 +42,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakartaSans.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <body className="antialiased" suppressHydrationWarning>
+        <CustomCursor />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-lime focus:text-ink focus:font-semibold focus:shadow-xl focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-[#F15A24] focus:text-white focus:font-semibold focus:shadow-xl focus:outline-none"
         >
           Skip to main content
         </a>

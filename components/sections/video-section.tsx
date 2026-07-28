@@ -69,12 +69,14 @@ export function VideoSection() {
         {/* Video container */}
         <ScrollReveal delay={0.15} y={30}>
           <motion.div
+            data-cursor={isPlaying ? "" : "WATCH DEMO"}
+            onClick={() => !isPlaying && handlePlay()}
             style={{
               scale: videoReveal,
               opacity: videoOpacity,
               y: videoY,
             }}
-            className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 shadow-xl group bg-slate-900"
+            className="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-200 shadow-xl group bg-slate-900 cursor-pointer"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
@@ -89,10 +91,11 @@ export function VideoSection() {
                 >
                   {/* Play Button */}
                   <motion.button
+                    data-cursor="PLAY VIDEO"
                     onClick={handlePlay}
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className="relative size-20 rounded-full bg-[#F15A24] text-white flex items-center justify-center shadow-xl hover:bg-[#D9440F] transition-all"
+                    className="relative size-20 rounded-full bg-[#F15A24] text-white flex items-center justify-center shadow-xl hover:bg-[#D9440F] transition-all cursor-pointer"
                   >
                     <Play className="w-8 h-8 ml-1 fill-current" />
                   </motion.button>
@@ -106,17 +109,15 @@ export function VideoSection() {
                     </p>
                   </div>
                 </motion.div>
-              ) : null}
-
-              <iframe
-                className={`absolute inset-0 w-full h-full transition-opacity duration-500 ${
-                  isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-                src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1&modestbranding=1&rel=0"
-                title="Vezy App Walkthrough"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
+              ) : (
+                <iframe
+                  className="absolute inset-0 w-full h-full"
+                  src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&controls=1&modestbranding=1&rel=0"
+                  title="Vezy App Walkthrough"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              )}
             </div>
           </motion.div>
         </ScrollReveal>

@@ -48,7 +48,7 @@ export function Header() {
           className="w-full max-w-6xl rounded-full px-5 sm:px-7 h-14 sm:h-[60px] flex items-center justify-between border border-slate-200/80"
         >
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group" aria-label="Vezy home">
+          <a href="/" data-cursor="HOME" className="flex items-center gap-2 group" aria-label="Vezy home">
             <VezyLogo size="sm" />
           </a>
 
@@ -58,6 +58,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
+                data-cursor="NAVIGATE"
                 className="relative px-4 py-2 text-xs font-bold text-slate-600 hover:text-[#F15A24] transition-colors duration-200 rounded-full hover:bg-slate-100/80"
               >
                 {link.label}
@@ -69,6 +70,7 @@ export function Header() {
           <div className="hidden md:flex items-center gap-2">
             <motion.a
               href="#download"
+              data-cursor="GET APP"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}

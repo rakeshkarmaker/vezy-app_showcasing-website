@@ -107,13 +107,14 @@ export function SocialProofSection() {
             <motion.div
               key={t.id}
               custom={i}
+              data-cursor="5-STAR REVIEW"
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-50px" }}
               whileHover={shouldReduceMotion ? {} : { y: -6, boxShadow: "0 16px 40px rgba(15,23,42,0.08)" }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col gap-4 shadow-sm"
+              className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col gap-4 shadow-sm cursor-pointer"
             >
               {/* Top Row: Stars + Service pill */}
               <div className="flex items-center justify-between">

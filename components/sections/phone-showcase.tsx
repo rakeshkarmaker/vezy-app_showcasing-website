@@ -57,6 +57,7 @@ export function PhoneShowcase() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <motion.a
                   href="#download"
+                  data-cursor="DOWNLOAD"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -67,6 +68,7 @@ export function PhoneShowcase() {
                 </motion.a>
                 <motion.a
                   href="#features"
+                  data-cursor="EXPLORE"
                   whileHover={{ scale: 1.05, backgroundColor: "rgba(15,23,42,0.06)" }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 18 }}
@@ -82,21 +84,22 @@ export function PhoneShowcase() {
           <ScrollReveal y={30} delay={0.1}>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { value: "50K+", label: "Services Completed", bg: "#F15A24", textColor: "#FFFFFF", icon: ShieldCheck },
-                { value: "99.4%", label: "On-Time Arrival", bg: "#0F172A", textColor: "#FFFFFF", icon: Clock },
-                { value: "4.9★", label: "Customer Rating", bg: "#0066FF", textColor: "#FFFFFF", icon: Star },
-                { value: "25% OFF", label: "First Booking Promo", bg: "#FFB800", textColor: "#0F172A", icon: CheckCircle2 },
+                { value: "50K+", label: "Services Completed", bg: "#F15A24", textColor: "#FFFFFF", icon: ShieldCheck, cursor: "COMPLETED" },
+                { value: "99.4%", label: "On-Time Arrival", bg: "#0F172A", textColor: "#FFFFFF", icon: Clock, cursor: "ON-TIME" },
+                { value: "4.9★", label: "Customer Rating", bg: "#0066FF", textColor: "#FFFFFF", icon: Star, cursor: "RATINGS" },
+                { value: "25% OFF", label: "First Booking Promo", bg: "#FFB800", textColor: "#0F172A", icon: CheckCircle2, cursor: "CLAIM PROMO" },
               ].map((stat, i) => {
                 const IconComponent = stat.icon;
                 return (
                   <motion.div
                     key={i}
+                    data-cursor={stat.cursor}
                     initial={{ opacity: 0, scale: 0.88 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ delay: i * 0.08, duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] as const }}
                     whileHover={{ y: -6, scale: 1.02 }}
-                    className="rounded-2xl p-6 flex flex-col justify-between min-h-[140px] shadow-lg transition-transform"
+                    className="rounded-2xl p-6 flex flex-col justify-between min-h-[140px] shadow-lg transition-transform cursor-pointer"
                     style={{ backgroundColor: stat.bg }}
                   >
                     <div className="flex items-center justify-between">
@@ -132,7 +135,8 @@ export function PhoneShowcase() {
             {brands.map((brand, i) => (
               <span
                 key={i}
-                className="text-xs font-extrabold text-slate-400/60 whitespace-nowrap tracking-wide uppercase hover:text-[#F15A24] transition-colors duration-200 cursor-default"
+                data-cursor="PRESS"
+                className="text-xs font-extrabold text-slate-400/60 whitespace-nowrap tracking-wide uppercase hover:text-[#F15A24] transition-colors duration-200 cursor-pointer"
               >
                 {brand}
               </span>

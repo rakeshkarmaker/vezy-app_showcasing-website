@@ -73,7 +73,8 @@ export function MissionSection() {
 
               {/* Phone */}
               <div
-                className="relative phone-shadow rounded-[2.5rem] overflow-hidden z-10"
+                data-cursor="INTERACT APP"
+                className="relative phone-shadow rounded-[2.5rem] overflow-hidden z-10 cursor-pointer"
                 style={{
                   width: 250,
                   height: 500,
@@ -88,10 +89,12 @@ export function MissionSection() {
 
               {/* Floating review card */}
               <motion.div
+                data-cursor="TOP PRO"
+                data-cursor-color="orange"
                 initial={{ opacity: 0, x: 30, y: -20 }}
                 animate={{ opacity: 1, x: 0, y: -20 }}
                 transition={{ delay: 0.6, type: "spring", stiffness: 300, damping: 22 }}
-                className="absolute -right-4 top-1/4 bg-white rounded-2xl shadow-xl p-3.5 flex items-center gap-3 z-20 border border-slate-100 max-w-[200px]"
+                className="absolute -right-4 top-1/4 bg-white rounded-2xl shadow-xl p-3.5 flex items-center gap-3 z-20 border border-slate-100 max-w-[200px] cursor-pointer"
               >
                 <div className="size-9 rounded-full bg-[#FFF2ED] flex items-center justify-center shrink-0">
                   <Star className="size-5 text-[#F15A24] fill-[#F15A24]" />
@@ -127,13 +130,16 @@ export function MissionSection() {
             >
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
+                const cursorColor = pillar.color === "#F15A24" ? "orange" : pillar.color === "#0066FF" ? "blue" : pillar.color === "#10B981" ? "emerald" : "gold";
                 return (
                   <motion.div
                     key={pillar.label}
+                    data-cursor={pillar.label.toUpperCase()}
+                    data-cursor-color={cursorColor}
                     variants={cardVariants}
                     whileHover={{ y: -5, boxShadow: "0 14px 36px rgba(15,23,42,0.08)" }}
                     transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                    className="rounded-2xl p-4 cursor-default border border-slate-100 shadow-sm"
+                    className="rounded-2xl p-4 cursor-pointer border border-slate-100 shadow-sm"
                     style={{ backgroundColor: pillar.bg }}
                   >
                     <div
@@ -155,6 +161,8 @@ export function MissionSection() {
             <ScrollReveal y={16} delay={0.2}>
               <motion.a
                 href="#download"
+                data-cursor="FIND PROS"
+                data-cursor-color="orange"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
