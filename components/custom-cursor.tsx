@@ -25,6 +25,11 @@ export function CustomCursor() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
+  // Trail follower spring (slightly softer delay)
+  const trailSpring = { damping: 32, stiffness: 220, mass: 0.5 };
+  const trailX = useSpring(mouseX, trailSpring);
+  const trailY = useSpring(mouseY, trailSpring);
+
   useEffect(() => {
     // Only run on client
     setMounted(true);
@@ -129,6 +134,20 @@ export function CustomCursor() {
           />
         ))}
       </AnimatePresence>
+
+      {/* Soft Liquid Trail Dot */}
+      <motion.div
+        style={{
+          x: trailX,
+          y: trailY,
+        }}
+        animate={{
+          scale: isHovered ? 0 : 0.8,
+          opacity: isHovered ? 0 : 0.35,
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+        className="fixed -top-1 -left-1 w-2 h-2 rounded-full bg-[#F15A24] pointer-events-none"
+      />
 
       {/* Outer Spring Follower Ring */}
       <motion.div

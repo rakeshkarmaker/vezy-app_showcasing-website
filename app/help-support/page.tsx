@@ -102,6 +102,7 @@ export default function HelpSupport() {
                   <textarea
                     id="description"
                     name="description"
+                    data-cursor="text"
                     rows={4}
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#F15A24]/30 focus:border-[#F15A24] transition-colors text-slate-900 text-sm placeholder:text-slate-400 resize-none"
                     placeholder="Please describe how we can help you..."
@@ -109,7 +110,13 @@ export default function HelpSupport() {
                   />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full h-12 text-sm font-bold rounded-xl mt-4 bg-[#F15A24] text-white hover:bg-[#D9440F]" disabled={isSubmitting}>
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  data-cursor="SEND MESSAGE"
+                  data-cursor-color="orange"
+                  className="w-full bg-[#F15A24] hover:bg-[#D9440F] text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm mt-4 cursor-pointer"
+                >
                   {isSubmitting ? "Sending..." : "Submit Inquiry"}
                 </Button>
               </form>
